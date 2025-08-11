@@ -36,8 +36,8 @@ A mobile-friendly lockscreen web application featuring real-time clock and today
 
 1. 프로젝트 클론:
 ```bash
-git clone https://github.com/[username]/my-lockscreen.git
-cd my-lockscreen
+git clone https://github.com/[username]/my-lockscreen_2.git
+cd my-lockscreen_2
 ```
 
 2. 브라우저에서 `index.html` 파일 열기
@@ -57,7 +57,7 @@ php -S localhost:8000
 ## 📁 Project Structure
 
 ```
-my-lockscreen/
+my-lockscreen_2/
 ├── index.html          # 메인 HTML 파일
 ├── style.css           # 스타일시트
 └── README.md           # 프로젝트 문서
