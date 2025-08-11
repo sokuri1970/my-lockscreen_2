@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>My Lock Screen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="lockscreen" role="main">
+      <div class="center">
+        <div id="time" class="time" aria-live="polite" aria-label="현재 시각">00:00</div>
+        <div id="date" class="date" aria-label="오늘 날짜">1월 1일 월요일</div>
+
+        <section class="todo-card" aria-labelledby="todo-title">
+          <h2 id="todo-title">오늘 할 일</h2>
+          <ul class="todo-list" id="todo-list">
+            <li><span class="bullet" aria-hidden="true"></span><span>샘플 작업을 여기에 적어보세요</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>매일 오전 9시 팀 미팅</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>독서 20분</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>마트 장보기</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>수퍼 장보기</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>신림동 가기</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>북한산</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>도서관</span></li>
+            <li><span class="bullet" aria-hidden="true"></span><span>관악산</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="swipe-hint" aria-hidden="true">
+        <div class="bar"></div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        function updateClock() {
+          const now = new Date();
+          const time = now.toLocaleTimeString('ko-KR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          });
+          const date = now.toLocaleDateString('ko-KR', {
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long',
+          });
+
+          const timeEl = document.getElementById('time');
+          const dateEl = document.getElementById('date');
+          if (timeEl) timeEl.textContent = time;
+          if (dateEl) dateEl.textContent = date;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+      })();
+    </script>
+  </body>
+  </html>
+
+

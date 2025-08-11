@@ -1,0 +1,255 @@
+/* Base reset and variables */
+:root {
+  --bg-1: #0f172a; /* slate-900 */
+  --bg-2: #1e293b; /* slate-800 */
+  --acc-1: #22d3ee; /* cyan-400 */
+  --acc-2: #a78bfa; /* violet-400 */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-strong: #f8fafc; /* 더 밝고 선명한 흰색 */
+  --text-dim: rgba(248, 250, 252, 0.9); /* 더 밝은 회색 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* 모바일 화면 시뮬레이션을 위한 body 스타일 */
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', '나눔고딕', sans-serif;
+  color: var(--text-strong);
+  background: radial-gradient(1200px 800px at 70% 10%, rgba(167, 139, 250, 0.15), transparent 60%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  width: 100vw;
+  max-width: 375px;
+  margin: 0 auto;
+  min-height: 100vh;
+  height: auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 데스크탑에서 모바일 뷰 시뮬레이션 시 적용되는 스타일 */
+@media screen and (min-width: 376px) {
+  body {
+    border: 2px solid #333;
+    border-radius: 20px;
+    margin: 20px auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Layout */
+.lockscreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 24px); /* 좌우 패딩 줄임 */
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 375px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  width: 100%;
+  max-width: 375px; /* 너비 제한 강화 */
+  padding: 0 8px; /* 내부 패딩 줄임 */
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Clock */
+.time {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-size: clamp(64px, 16vw, 90px);
+  color: var(--text-strong);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 10px rgba(34, 211, 238, 0.2);
+}
+
+.date {
+  font-size: clamp(14px, 3.5vw, 18px);
+  color: var(--text-dim);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4), 0 0 6px rgba(167, 139, 250, 0.1);
+  margin-bottom: 12px;
+}
+
+/* Today’s tasks card */
+.todo-card {
+  width: 100%; /* 100%로 설정하여 컨테이너에 맞춤 */
+  max-width: 343px; /* 375px - (16px padding * 2)로 조정 */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  overflow-x: hidden; /* 수평 오버플로우 방지 */
+}
+
+.todo-card h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-strong);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* todo-list 스타일 수정 */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  row-gap: 10px;
+  max-height: 40vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-right: 8px; /* 오른쪽 패딩 조정 */
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden; /* 수평 오버플로우 방지 */
+}
+
+.todo-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-dim);
+  font-size: 15px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-word; /* 긴 단어 줄 바꿈 */
+}
+
+.todo-list .bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--acc-1), var(--acc-2));
+  margin-top: 8px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+/* Bottom swipe hint */
+.swipe-hint {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.swipe-hint .bar {
+  width: 120px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 0 16px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive tweaks */
+@media (min-height: 800px) {
+  .date {
+    margin-bottom: 16px;
+  }
+  .todo-card {
+    padding: 20px;
+  }
+}
+
+/* Landscape orientation fixes */
+@media (orientation: landscape) and (max-height: 600px) {
+  .lockscreen {
+    padding: 16px 16px;
+  }
+  
+  .time {
+    font-size: clamp(48px, 12vw, 80px);
+  }
+  
+  .date {
+    font-size: clamp(12px, 3vw, 18px);
+    margin-bottom: 8px;
+  }
+  
+  .todo-card {
+    width: 100%;
+    max-width: 300px; /* 조정 */
+    padding: 16px;
+  }
+  
+  .todo-list {
+    max-height: clamp(120px, 25vh, 200px);
+  }
+}
+
+/* Portrait orientation fixes */
+@media (orientation: portrait) {
+  .center {
+    padding: 0 8px;
+  }
+  
+  .todo-card {
+    width: 100%;
+    max-width: 343px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
+  }
+}
+
+/* Desktop-friendly scrollbar styling */
+@media (pointer: fine) {
+  .todo-list {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgba(255, 255, 255, 0.45) rgba(255, 255, 255, 0.08);
+  }
+  .todo-list::-webkit-scrollbar {
+    width: 10px;
+  }
+  .todo-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+  }
+  .todo-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+  }
+}
